@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.35), transparent 24%),
+    linear-gradient(135deg, #ff9ec4, #ff5f9e, #b91855);
+  color: #4a1028;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.puja-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.puja-name {
+  position: absolute;
+  top: -40px;
+  font-family: "Great Vibes", cursive;
+  color: rgba(255, 255, 255, 0.45);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  animation: fallName linear forwards;
+  user-select: none;
+}
+
+@keyframes fallName {
+  from {
+    transform: translateY(-60px) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translateY(115vh) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+.letter-box {
+  width: 100%;
+  max-width: 430px;
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter {
+  width: 92%;
+  max-height: 78vh;
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18px 45px rgba(70, 0, 35, 0.35);
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  transform: translateY(70px) scale(0.92);
+  opacity: 0;
+  overflow-y: auto;
+  transition: 1s ease;
+}
+
+.letter.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  z-index: 10;
+}
+
+.letter h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: #d81b60;
+  margin-bottom: 18px;
+}
+
+.letter p {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #582039;
+  margin-bottom: 16px;
+}
+
+.signature {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.9rem !important;
+  color: #d81b60 !important;
+}
+
+.envelope {
+  width: 100%;
+  max-width: 390px;
+  height: 270px;
+  position: absolute;
+  bottom: 70px;
+  z-index: 7;
+  transition: 1s ease;
+}
+
+.envelope.hide {
+  opacity: 0;
+  transform: translateY(120px) scale(0.85);
+  pointer-events: none;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  background: #ffe1ec;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 18px 35px rgba(80, 0, 40, 0.28);
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff1f6;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 4;
+  transform-origin: top;
+  transition: 1s ease;
+}
+
+.left-fold {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffc1d6;
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  z-index: 5;
+  border-radius: 0 0 0 20px;
+}
+
+.right-fold {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffb1cc;
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+  z-index: 5;
+  border-radius: 0 0 20px 0;
+}
+
+.heart-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -20%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  font-size: 2.35rem;
+  cursor: pointer;
+  z-index: 8;
+  box-shadow: 0 10px 28px rgba(216, 27, 96, 0.45);
+  animation: heartbeat 1.2s infinite;
+}
+
+.tap-text {
+  position: absolute;
+  bottom: 18px;
+  z-index: 9;
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  transition: 0.5s ease;
+}
+
+.tap-text.hide {
+  opacity: 0;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: translate(-50%, -20%) scale(1);
+  }
+
+  20% {
+    transform: translate(-50%, -20%) scale(1.18);
+  }
+
+  40% {
+    transform: translate(-50%, -20%) scale(1);
+  }
+
+  60% {
+    transform: translate(-50%, -20%) scale(1.12);
+  }
+}
+
+@media (max-width: 480px) {
+  .letter-box {
+    max-width: 360px;
+    min-height: 520px;
+  }
+
+  .envelope {
+    max-width: 340px;
+    height: 245px;
+    bottom: 80px;
+  }
+
+  .letter {
+    width: 94%;
+    padding: 24px 16px;
+  }
+
+  .letter h1 {
+    font-size: 2.35rem;
+  }
+
+  .letter p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .heart-btn {
+    width: 66px;
+    height: 66px;
+    font-size: 2rem;
+  }
+}
